@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#171a16" />
+  <title>EMBERFALL — The Long Dusk</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="game-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Emberfall home"><span class="brand-mark">✦</span><span>EMBERFALL<small>THE LONG DUSK</small></span></a>
+      <div class="chapter"><span class="live-dot"></span> YEAR 47 AFTER THE FLARE <i>•</i> THE CINDER WASTES</div>
+      <div class="top-actions"><button class="icon-btn" id="soundBtn" title="Toggle sound">♫</button><button class="icon-btn" id="helpBtn" title="Controls">?</button></div>
+    </header>
+    <section class="game-layout">
+      <div class="world-wrap">
+        <canvas id="world" aria-label="Wasteland game world"></canvas>
+        <div class="world-vignette"></div>
+        <div class="map-label"><span class="compass">N</span><span id="locationLabel">THE CINDER WASTES</span></div>
+        <div class="world-top-right"><span class="weather-icon">☼</span><span>ASHFALL<br><b>34° C</b></span></div>
+        <div class="world-bottom">
+          <div class="quest-chip"><span class="quest-icon">✧</span><div><small>ACTIVE THREAD</small><strong id="questName">A LIGHT BELOW</strong><span id="questStep">Find the old relay at Sunken Station</span></div><button id="questToggle" aria-label="Toggle quest details">⌄</button></div>
+          <div class="world-hint" id="worldHint"><kbd>E</kbd> TALK / INTERACT</div>
+        </div>
+        <div class="toast" id="toast"></div>
+        <div class="touch-controls" aria-label="Touch movement controls"><button data-dir="up">▲</button><div><button data-dir="left">◀</button><button data-dir="down">▼</button><button data-dir="right">▶</button></div></div>
+      </div>
+      <aside class="sidebar">
+        <section class="profile-card">
+          <div class="profile-top"><div class="avatar">☼</div><div><span class="eyebrow">WANDERER · LVL <b id="level">1</b></span><h1 id="playerName">ASH WALKER</h1><span class="class-line">SCRAPBOUND SCOUT</span></div><button class="more-btn" id="profileBtn">•••</button></div>
+          <div class="vitals"><div class="vital-row"><span>VITALITY</span><b id="hpText">100 / 100</b></div><div class="bar hp"><span id="hpBar"></span></div><div class="vital-row xp-row"><span>EXPERIENCE</span><b id="xpText">0 / 100</b></div><div class="bar xp"><span id="xpBar"></span></div></div>
+          <div class="stats"><div><small>COINS</small><b><span class="coin">◈</span> <span id="coins">12</span></b></div><div><small>DAY</small><b id="dayCount">01 <em>· DUSK</em></b></div><div><small>THREAT</small><b class="threat">LOW</b></div></div>
+        </section>
+        <section class="panel objectives"><div class="panel-heading"><span>FIELD JOURNAL</span><button class="text-btn" id="journalBtn">VIEW ALL ↗</button></div><div class="objective"><span class="check-ring"></span><div><strong>Follow the old road</strong><small>Explore the wastes</small></div><span class="objective-state">IN PROGRESS</span></div><div class="objective"><span class="check-ring empty"></span><div><strong>Find a way underground</strong><small>Discover the Sunken Station</small></div><span class="objective-state locked">LOCKED</span></div><div class="journal-note"><span>✦</span><p>“The sun took the cities. The dark kept the stories.”<small>— Scout's field notes</small></p></div></section>
+        <section class="panel equipment"><div class="panel-heading"><span>FIELD KIT</span><button class="text-btn" id="inventoryBtn">INVENTORY ↗</button></div><div class="gear-row"><div class="gear-icon weapon">⚔</div><div><small>WEAPON</small><strong id="weaponName">Flint Hatchet</strong></div><span class="gear-tier">I</span></div><div class="gear-row"><div class="gear-icon armor">⬡</div><div><small>ARMOR</small><strong id="armorName">Woven Hide</strong></div><span class="gear-tier">I</span></div><div class="relic-progress"><div class="relic-glyph">⌘</div><div class="relic-copy"><strong>OLD WORLD RELICS</strong><small><span id="relicCount">0</span> / 6 catalogued</small></div><div class="relic-dots" id="relicDots"></div></div></section>
+        <section class="panel people"><div class="panel-heading"><span>NEARBY</span><span class="signal"><i></i> SCANNING</span></div><div class="nearby-row"><span class="person-icon friendly">✦</span><div><strong id="nearName">No one in earshot</strong><small id="nearMeta">Follow the road to find company</small></div><span class="distance" id="nearDist">—</span></div><div class="action-row"><button class="action-button" id="talkBtn" disabled><span>◉</span> TALK</button><button class="action-button" id="attackBtn"><span>⚔</span> ATTACK <kbd>SPACE</kbd></button></div></section>
+        <div class="controls-note"><span>WASD</span> MOVE <i>·</i> <span>E</span> INTERACT <i>·</i> <span>SPACE</span> STRIKE <i>·</i> <span>I</span> PACK</div>
+      </aside>
+    </section>
+    <footer class="footer"><span>EMBERFALL <i>—</i> A WASTELAND CHRONICLE</span><span>NO SIGNAL · NO WAY BACK</span><span>BUILD <b>0.47.1</b></span></footer>
+  </main>
+  <div class="modal-backdrop" id="modalBackdrop" hidden><section class="modal" id="modal" role="dialog" aria-modal="true"><button class="modal-close" id="modalClose">×</button><div id="modalContent"></div></section></div>
+  <script src="game.js"></script>
+</body>
+</html>
